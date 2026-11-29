@@ -272,20 +272,7 @@
     });
   });
 
-  /* ---------- Forms: Netlify-ready, graceful locally ---------- */
-  document.querySelectorAll("form[data-netlify]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const ok = form.querySelector(".form-success");
-      const data = new URLSearchParams(new FormData(form)).toString();
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data })
-        .catch(() => {})
-        .finally(() => {
-          form.reset();
-          if (ok) ok.classList.add("show");
-        });
-    });
-  });
+  /* Forms are handled in hubspot.js (HubSpot + Netlify backup). */
 
   /* ---------- Live hours ---------- */
   const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

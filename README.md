@@ -11,6 +11,9 @@ Static design mockup for the Capri Marine redesign (Lake Wallenpaupack, Lakevill
 
 Also includes a scripted "Ask Capri" AI assistant demo, a mobile call/text quick bar, LocalBusiness and FAQ schema, and Netlify Forms (quote, service, storage, general).
 
+## HubSpot
+Form submissions go straight into HubSpot (plus a Netlify Forms backup). Setup steps for the client are in [HUBSPOT-SETUP.md](HUBSPOT-SETUP.md); the only code change needed is filling in the IDs at the top of `assets/js/hubspot.js`.
+
 ## Deploy on Netlify
 Connect this repo in Netlify → *Add new site → Import from Git*. No build command is needed; the publish directory is `.` (set in `netlify.toml`). Form submissions show up under **Forms** in Netlify after the first deploy.
 

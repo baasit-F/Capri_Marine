@@ -552,3 +552,8 @@ body.menu-open .menu-primary li:nth-child(7) a { transition-delay: .24s; }
 
 /* Dry dock subtitle */
 .dock-sub { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; color: var(--blue-soft); margin: -6px 0 22px; }
+
+/* Form error message */
+.form-error { display: none; padding: 16px 20px; background: #fdecec; border-radius: var(--radius); color: #8a1c1c; margin-top: 16px; font-size: 15px; }
+.form-error.show { display: block; }
+.btn[disabled] { opacity: .6; cursor: progress; }
