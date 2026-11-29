@@ -18,8 +18,8 @@
 
     forms: {
       // key = the <form name="…"> on the site
-      quote:   { formGuid: "" },   // HubSpot form: "Website – Sales Inquiry"
-      general: { formGuid: "" }    // HubSpot form: "Website – General Question"
+      quote:   { formGuid: "d93bab75-b6d4-4e19-9296-af0fc1ac5af2" },   // HubSpot form: "Website – Sales Inquiry"
+      general: { formGuid: "3742b073-8dd8-4eab-8c37-c5b32a1325ba" }    // HubSpot form: "Website – General Question"
     }
   };
 

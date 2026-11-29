@@ -14,48 +14,15 @@ Every submission is also saved in **Netlify → Forms** as a backup.
   - Trade-in (`trade_in`: No trade-in / Yes, has a trade)
   - Financing (`financing_interest`: Not sure yet / Interested in financing / Paying cash)
   - Current boat (`current_boat`), Current engine (`current_engine`) and Storage type (`storage_type`), for staff to fill in on phone-booked service and storage customers.
+- **Forms (built in the Legacy Form Editor, no CAPTCHA, published):**
+  - `Website – Sales Inquiry` (`d93bab75-b6d4-4e19-9296-af0fc1ac5af2`): First Name, Last Name, Email, Phone Number, Boat of interest, Trade-in, Financing, Message
+  - `Website – General Question` (`3742b073-8dd8-4eab-8c37-c5b32a1325ba`): First Name, Last Name, Email, Message
+- **Tested end to end** on Nov 29, 2026: both forms create or update the contact with every field filled.
 
-## Left to do: create the two forms (about 10 minutes)
+## If you change a HubSpot form
+The website sends exactly the fields listed above. If you remove one of them from a HubSpot form, HubSpot rejects the submission (`FIELD_NOT_IN_FORM_DEFINITION`) and the visitor is asked to call instead. Adding extra optional fields is fine. Don't turn on CAPTCHA (the API refuses forms with it).
 
-The HubSpot connector can't create forms, so this step is done in HubSpot itself.
-
-Marketing → Forms → **Create form** → *Embedded form* → Blank template.
-
-**Form A: `Website – Sales Inquiry`**, add these fields:
-
-| Website field | HubSpot property |
-| --- | --- |
-| Name (first word) | First Name |
-| Name (rest) | Last Name |
-| Email | Email |
-| Phone | Phone Number |
-| Boat of interest | Boat of interest |
-| Trade-in? | Trade-in |
-| Financing? | Financing |
-| Anything else? | Message |
-
-**Form B: `Website – General Question`**, add: First Name, Last Name, Email, Message.
-
-Then, for **both** forms:
-- Leave every field **not required** in HubSpot. The website already checks required fields.
-- Make sure **CAPTCHA is off** (form Options/Settings). The API rejects forms with CAPTCHA on, and the site has its own spam honeypot.
-- **Publish** (Update) the form.
-
-> Important: if a HubSpot form is missing one of the fields above, HubSpot rejects the submission (`FIELD_NOT_IN_FORM_DEFINITION`) and the visitor is asked to call instead. Add all of them.
-
-### Send us each form's ID
-Open the form. The URL looks like `.../forms/248183835/editor/`**`a1b2c3d4-e5f6-...`**`/edit`; the long ID after `editor/` is the **form GUID**. (Also shown under Share → Embed code as `formId`.)
-
-We paste them into `assets/js/hubspot.js`:
-
-```js
-forms: {
-  quote:   { formGuid: "a1b2c3d4-…" },
-  general: { formGuid: "e5f6a7b8-…" }
-}
-```
-
-Until a form's GUID is filled in, that form keeps working through Netlify only.
+The site's forms carry `data-hs-do-not-collect="true"` so HubSpot's tracking code doesn't also capture them as an "Unidentified Form" (that would log every submission twice and put the full name into First Name).
 
 ## Good to know
 - **Pipelines:** the account is on HubSpot's free tier, which allows one deal pipeline and one ticket pipeline, so the defaults were renamed rather than new ones added.
