@@ -3,17 +3,18 @@
    (no API key needed; the endpoint allows browser CORS requests), and loads the
    HubSpot tracking code so each contact shows which pages they viewed.
 
-   SETUP: fill in portalId and each formGuid below. See HUBSPOT-SETUP.md.
-   Until portalId is set, forms keep working through Netlify Forms only. */
+   SETUP: fill in each formGuid below. See HUBSPOT-SETUP.md.
+   A form without a formGuid keeps working through Netlify Forms only. */
 (function () {
   const CONFIG = {
-    portalId: "",            // e.g. "12345678"  (HubSpot → Settings → Account details → Hub ID)
+    portalId: "248183835",   // Hub ID of the "capri marine" HubSpot account
+    trackingHost: "js-na2.hs-scripts.com", // this account lives in HubSpot's na2 data center
     loadTrackingCode: true,  // page-view tracking + attributes submissions to the visitor
 
-    // Set true once the custom contact properties in HUBSPOT-SETUP.md exist and are
-    // added to the HubSpot form. While false, those answers are written into the
-    // contact's Message field instead, so nothing is lost and no setup is required.
-    useCustomProperties: false,
+    // The contact properties boat_of_interest, trade_in and financing_interest exist in
+    // HubSpot and must be on the Sales Inquiry form. Set false to fall back to writing
+    // those answers into the contact's Message field instead.
+    useCustomProperties: true,
 
     forms: {
       // key = the <form name="…"> on the site
@@ -31,6 +32,7 @@
   const STANDARD = { email: "email", phone: "phone", message: "message" };
 
   const enabled = /^\d+$/.test(CONFIG.portalId);
+  const guidFor = (form) => (CONFIG.forms[form.getAttribute("name")] || {}).formGuid;
   window.CAPRI_HUBSPOT = { enabled, config: CONFIG };
 
   /* ---------- Tracking code ---------- */
@@ -39,7 +41,7 @@
     s.id = "hs-script-loader";
     s.async = true;
     s.defer = true;
-    s.src = "https://js.hs-scripts.com/" + CONFIG.portalId + ".js";
+    s.src = "https://" + CONFIG.trackingHost + "/" + CONFIG.portalId + ".js";
     document.head.appendChild(s);
   }
 
@@ -49,7 +51,7 @@
   };
 
   /* ---------- Build the HubSpot payload from a site form ---------- */
-  function toHubSpotFields(fd) {
+  function toHubSpotFields(form, fd) {
     const fields = [];
     const add = (name, value) => {
       value = (value || "").toString().trim();
@@ -68,8 +70,9 @@
     Object.keys(CUSTOM).forEach((key) => {
       const v = (fd.get(key) || "").toString().trim();
       if (!v) return;
-      if (CONFIG.useCustomProperties) add(CUSTOM[key].prop, v);
-      else extras.push(CUSTOM[key].label + ": " + v);
+      if (CONFIG.useCustomProperties) return add(CUSTOM[key].prop, v);
+      const el = form.elements[key]; // write the readable option text, not the code
+      extras.push(CUSTOM[key].label + ": " + (el && el.selectedOptions ? el.selectedOptions[0].text : v));
     });
     if (extras.length) message = extras.join("\n") + (message ? "\n\n" + message : "");
 
@@ -80,18 +83,17 @@
   }
 
   async function sendToHubSpot(form, fd) {
-    const formCfg = CONFIG.forms[form.getAttribute("name")];
-    if (!formCfg || !formCfg.formGuid) throw new Error("NO_FORM_GUID");
+    const formGuid = guidFor(form);
     const context = { pageUri: location.href, pageName: document.title };
     const hutk = cookie("hubspotutk");
     if (hutk) context.hutk = hutk;
 
     const res = await fetch(
-      "https://api.hsforms.com/submissions/v3/integration/submit/" + CONFIG.portalId + "/" + formCfg.formGuid,
+      "https://api.hsforms.com/submissions/v3/integration/submit/" + CONFIG.portalId + "/" + formGuid,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ submittedAt: String(Date.now()), fields: toHubSpotFields(fd), context })
+        body: JSON.stringify({ submittedAt: String(Date.now()), fields: toHubSpotFields(form, fd), context })
       }
     );
     if (res.ok) return;
@@ -141,7 +143,7 @@
 
       try {
         const netlify = sendToNetlify(fd);
-        if (enabled) await sendToHubSpot(form, fd);
+        if (enabled && guidFor(form)) await sendToHubSpot(form, fd);
         await netlify;
         form.reset();
         ok && ok.classList.add("show");

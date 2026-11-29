@@ -38,8 +38,8 @@
               <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
               <div class="field full"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
               <div class="field full"><label for="q-boat">Boat of interest</label><input id="q-boat" name="boat" placeholder="e.g. 2025 Avalon 25' Catalina"></div>
-              <div class="field"><label for="q-trade">Trade-in?</label><select id="q-trade" name="trade"><option>No trade-in</option><option>Yes, I have a trade</option></select></div>
-              <div class="field"><label for="q-fin">Financing?</label><select id="q-fin" name="financing"><option>Not sure yet</option><option>Interested in financing</option><option>Paying cash</option></select></div>
+              <div class="field"><label for="q-trade">Trade-in?</label><select id="q-trade" name="trade"><option value="no">No trade-in</option><option value="yes">Yes, I have a trade</option></select></div>
+              <div class="field"><label for="q-fin">Financing?</label><select id="q-fin" name="financing"><option value="not_sure">Not sure yet</option><option value="financing">Interested in financing</option><option value="cash">Paying cash</option></select></div>
               <div class="field full"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message"></textarea></div>
             </div>
             <div class="btn-row"><button class="btn solid" type="submit">Send Sales Inquiry</button></div>
@@ -86,7 +86,7 @@
   </section>
 </main>
 <script src="assets/js/main.js?v=3"></script>
-<script src="assets/js/hubspot.js?v=3"></script>
+<script src="assets/js/hubspot.js?v=4"></script>
 <script>
   const boat = new URLSearchParams(location.search).get("boat");
   if (boat) document.getElementById("q-boat").value = boat;
