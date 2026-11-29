@@ -8,6 +8,7 @@ Every submission is also saved in **Netlify → Forms** as a backup.
 
 - **Account:** "capri marine", Hub ID **248183835** (na2 data center), set in `assets/js/hubspot.js`.
 - **Tracking code:** loads on every page, so contacts show which pages they viewed.
+- **Pipelines:** deals use **Boat Sales** (New Inquiry → Contacted → Showing / Sea Trial → Quote Sent → Financing & Trade-In → Won (Delivered) / Lost). Tickets use **Service & Storage** (New Call → Scheduled → In Shop → Waiting on Parts → Ready for Pickup → Closed) for phone-booked service.
 - **Contact properties created:**
   - Boat of interest (`boat_of_interest`)
   - Trade-in (`trade_in`: No trade-in / Yes, has a trade)
@@ -57,7 +58,7 @@ forms: {
 Until a form's GUID is filled in, that form keeps working through Netlify only.
 
 ## Good to know
-- **Pipelines:** the account is on HubSpot's free tier, which allows one deal pipeline and one ticket pipeline. The suggested setup is to rename the defaults to **Boat Sales** (deals) and **Service & Storage** (tickets, for phone-booked service).
+- **Pipelines:** the account is on HubSpot's free tier, which allows one deal pipeline and one ticket pipeline, so the defaults were renamed rather than new ones added.
 - **Automation:** use HubSpot workflows (e.g. "Form submission: Website – Sales Inquiry") to email the sales team, assign an owner, or create a deal. Workflows need a paid Marketing or Sales Hub tier; on free, use form notification emails (form → Options → Send submission notifications).
 - **Testing:** submit the form on the live site, then check Contacts. If something fails, the visitor sees a message asking them to call, and the browser console logs HubSpot's exact error.
 - **Privacy:** the tracking code sets HubSpot cookies. If the client wants a cookie banner, turn on HubSpot's cookie consent banner under Settings → Privacy & Consent.
