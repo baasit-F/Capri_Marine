@@ -29,7 +29,8 @@
     trade:     { prop: "trade_in",           label: "Trade-in" },
     financing: { prop: "financing_interest", label: "Financing" }
   };
-  const STANDARD = { email: "email", phone: "phone", message: "message" };
+  // inquiry_type is a hidden input on each form (Sales Inquiry / General Question).
+  const STANDARD = { email: "email", phone: "phone", message: "message", inquiry_type: "inquiry_type" };
 
   const enabled = /^\d+$/.test(CONFIG.portalId);
   const guidFor = (form) => (CONFIG.forms[form.getAttribute("name")] || {}).formGuid;
@@ -79,6 +80,7 @@
     add(STANDARD.email, fd.get("email"));
     add(STANDARD.phone, fd.get("phone"));
     add(STANDARD.message, message);
+    add(STANDARD.inquiry_type, fd.get("inquiry_type"));
     return fields;
   }
 

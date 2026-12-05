@@ -13,10 +13,11 @@ Every submission is also saved in **Netlify → Forms** as a backup.
   - Boat of interest (`boat_of_interest`)
   - Trade-in (`trade_in`: No trade-in / Yes, has a trade)
   - Financing (`financing_interest`: Not sure yet / Interested in financing / Paying cash)
+  - Inquiry type (`inquiry_type`: Sales Inquiry / General Question / Phone / walk-in). Set automatically by each website form; staff can pick Phone / walk-in for calls.
   - Current boat (`current_boat`), Current engine (`current_engine`) and Storage type (`storage_type`), for staff to fill in on phone-booked service and storage customers.
 - **Forms (built in the Legacy Form Editor, no CAPTCHA, published):**
-  - `Website – Sales Inquiry` (`d93bab75-b6d4-4e19-9296-af0fc1ac5af2`): First Name, Last Name, Email, Phone Number, Boat of interest, Trade-in, Financing, Message
-  - `Website – General Question` (`3742b073-8dd8-4eab-8c37-c5b32a1325ba`): First Name, Last Name, Email, Message
+  - `Website – Sales Inquiry` (`d93bab75-b6d4-4e19-9296-af0fc1ac5af2`): First Name, Last Name, Email, Phone Number, Boat of interest, Trade-in, Financing, Message, Inquiry type (hidden)
+  - `Website – General Question` (`3742b073-8dd8-4eab-8c37-c5b32a1325ba`): First Name, Last Name, Email, Message, Inquiry type (hidden)
 - **Tested end to end** on Nov 29, 2026: both forms create or update the contact with every field filled.
 
 ## If you change a HubSpot form
