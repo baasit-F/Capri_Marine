@@ -52,6 +52,7 @@
       <div class="header-links">
         <a class="hide-sm" href="inventory.html">Inventory</a>
         <a class="hide-sm" href="service.html">Service</a>
+        <a class="hide-sm" href="parts.html">Parts</a>
         <a class="hide-sm" href="marina.html">Marina &amp; Storage</a>
         <a class="call-link" href="tel:${PHONE_TEL}" aria-label="Call ${PHONE}">${I.phone.replace("<svg", '<svg width="18" height="18"')} <span>${PHONE}</span></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="site-menu"><span class="label">Menu</span><span class="bars"></span></button>
@@ -68,6 +69,7 @@
       <ul class="menu-primary">
         <li><a href="inventory.html">Boats for Sale</a></li>
         <li><a href="service.html">Service</a></li>
+        <li><a href="parts.html">Parts &amp; Ship's Store</a></li>
         <li><a href="marina.html">Marina &amp; Storage</a></li>
         <li><a href="about.html">Our Story</a></li>
         <li><a href="lake-life.html">Lake Life</a></li>
@@ -79,7 +81,7 @@
         <li><a href="contact.html#quote">${I.star} Sales Inquiry</a></li>
         <li><a href="tel:${PHONE_TEL}">${I.phone} Call for Service</a></li>
         <li><a href="marina.html#dry-dock">${I.info} 2026 Dry Dock</a></li>
-        <li><a href="service.html#store">${I.bag} Ship's Store</a></li>
+        <li><a href="parts.html">${I.bag} Spare Parts</a></li>
       </ul>
       <div class="menu-contact">
         <a href="tel:${PHONE_TEL}">${PHONE}</a> · Text <a href="sms:${TEXT_SMS}">${TEXT}</a><br>
@@ -134,6 +136,7 @@
             <li><a href="service.html">Engine Service</a></li>
             <li><a href="service.html#fiberglass">Fiberglass &amp; Gelcoat</a></li>
             <li><a href="service.html#detailing">Detailing</a></li>
+            <li><a href="parts.html">Spare Parts</a></li>
             <li><a href="marina.html">Storage &amp; Slips</a></li>
             <li><a href="marina.html#dry-dock">Dry Dock</a></li>
           </ul>

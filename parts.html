@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boat Parts in Lakeville, PA | Mercury, Quicksilver &amp; OEM Parts | Capri Marine</title>
+  <meta name="description" content="Mercury and Quicksilver engine parts, props, batteries, trailer parts, safety gear and Chaparral, Avalon and Aura OEM parts at Capri Marine on Lake Wallenpaupack. Call or text to check stock.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body data-page="parts" data-header="transparent">
+<main>
+  <section class="hero page-hero">
+    <div class="hero-media" style="background-image:url('assets/img/detailing.jpg')"></div>
+    <div class="wrap">
+      <p class="eyebrow light">Parts &amp; Ship's Store</p>
+      <h1>The right part, <em class="accent">from people who know boats.</em></h1>
+      <p class="lede">Mercury and Quicksilver parts, props, trailer parts, safety gear and factory parts for the Chaparral, Avalon and Aura boats we sell. Call or text to check stock, then pick up in Lakeville.</p>
+      <div class="btn-row"><a class="btn blue" href="tel:+15702263819">Call the Parts Counter</a><a class="btn light" href="sms:+15704700029">Text a Part Request</a></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <ol class="steps reveal">
+        <li><span class="n">1</span><div><strong>Find what you need</strong><p>Browse or search below. Not listed? We can order it.</p></div></li>
+        <li><span class="n">2</span><div><strong>Call or text us</strong><p>Have your engine model, serial number or boat's hull ID (HIN) handy so we get the exact fit.</p></div></li>
+        <li><span class="n">3</span><div><strong>Pick it up</strong><p>We confirm price and availability, then hold it for you at the ship's store.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tight on-white" id="catalog">
+    <div class="wrap inv-layout">
+      <aside class="filters" id="filters" aria-label="Filter parts">
+        <h3>Filter</h3>
+        <div class="filter-group">
+          <label class="gl" for="pq">Search</label>
+          <input type="search" id="pq" placeholder="Impeller, battery, prop…">
+        </div>
+        <div class="filter-group">
+          <span class="gl">Category</span>
+          <div class="cat-list" id="cats"></div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="inv-toolbar">
+          <span class="count" id="pcount"></span>
+          <button class="btn filter-toggle" id="filter-toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+        </div>
+        <div class="part-grid" id="pgrid"></div>
+        <div class="form-card" style="margin-top:40px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap">
+          <div>
+            <h3 style="margin:0 0 4px">Have a part number?</h3>
+            <p style="margin:0;color:var(--muted)">Text it to us with a photo of the old part and we'll track it down, even if it isn't listed here.</p>
+          </div>
+          <div class="btn-row" style="margin-top:0"><a class="btn solid" href="sms:+15704700029">Text 570-470-0029</a><a class="btn" href="tel:+15702263819">Call 570-226-3819</a></div>
+        </div>
+        <p class="placeholder-note">Mockup note: this list shows common parts for a Mercury, Chaparral and Avalon dealer. Staff should confirm what's stocked; it can later be connected to a live inventory system.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center reveal"><p class="eyebrow">FAQ</p><h2>Parts questions</h2></div>
+      <div class="faq">
+        <details><summary>How do I find the right part for my engine?</summary><p>Tell us your engine's model and serial number (on the label on the engine bracket or block), or your boat's hull ID (HIN) on the transom. Our certified Mercury technicians use those to match the exact part.</p></details>
+        <details><summary>Do you carry parts for boats you didn't sell?</summary><p>Yes. Mercury, MerCruiser and Quicksilver parts fit many makes, and we can order most other parts. Call or text with what you have.</p></details>
+        <details><summary>Can you install the part for me?</summary><p>Yes. Call the service desk to book installation. All service is scheduled by phone.</p></details>
+        <details><summary>Do I need a throwable device on my boat?</summary><p>Coast Guard and Pennsylvania rules require a wearable life jacket for everyone aboard, and boats 16 feet and longer (except canoes and kayaks) must also carry a throwable device. We stock both.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/parts-data.js?v=1"></script>
+<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/hubspot.js?v=6"></script>
+<script>
+(function () {
+  const cats = window.CAPRI_PART_CATEGORIES, parts = window.CAPRI_PARTS;
+  const ICON = {
+    fluids: '<path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11Z"/>',
+    engine: '<path d="M5 9h10l4 3v5H5Z"/><path d="M8 9V6h5v3M2 12h3M19 14h3"/>',
+    props: '<circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4 0-7 2-7s2 4-2 7ZM14 12c4-1 7 0 7 2s-4 2-7-2ZM10 13c-3 3-6 3-7 1s2-4 7-1Z"/>',
+    electrical: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+    trailer: '<circle cx="8" cy="17" r="2.5"/><path d="M2 14h17l3 3M5.5 14V8h10v6"/>',
+    safety: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="m6.5 6.5 3 3M17.5 6.5l-3 3M6.5 17.5l3-3M17.5 17.5l-3-3"/>',
+    docking: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 10h8"/>',
+    oem: '<path d="M3 15h18l-2.5 4H6.5Z"/><path d="M6 15V9h8l4 6"/><path d="M9 9V5"/>'
+  };
+  const icon = (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ICON[c]}</svg>`;
+  const state = { cat: new URLSearchParams(location.search).get("cat") || "", q: "" };
+
+  const catBox = document.getElementById("cats");
+  catBox.innerHTML = [{ id: "", name: "All parts" }].concat(cats).map(c =>
+    `<button class="cat-btn" data-cat="${c.id}">${c.id ? icon(c.id) : ""}<span>${c.name}</span><em>${c.id ? parts.filter(p => p.cat === c.id).length : parts.length}</em></button>`).join("");
+
+  function render() {
+    catBox.querySelectorAll(".cat-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+    const q = state.q.toLowerCase();
+    const list = parts.filter(p => (!state.cat || p.cat === state.cat) &&
+      (!q || (p.name + " " + p.brand + " " + p.fits).toLowerCase().includes(q)));
+    document.getElementById("pcount").textContent = list.length + (list.length === 1 ? " part" : " parts");
+    const catName = Object.fromEntries(cats.map(c => [c.id, c.name]));
+    document.getElementById("pgrid").innerHTML = list.length ? list.map(p => `
+      <article class="part-card">
+        <div class="pi">${icon(p.cat)}</div>
+        <div class="pb">
+          <span class="make">${p.brand} · ${catName[p.cat]}</span>
+          <h3>${p.name}</h3>
+          <p>${p.fits}</p>
+          <a class="more" href="sms:+15704700029?&body=${encodeURIComponent("Hi Capri Marine, do you have: " + p.name + "? My engine/boat is: ")}">Text to check stock →</a>
+        </div>
+      </article>`).join("")
+      : '<div class="empty" style="grid-column:1/-1">Nothing matches that search. <a href="sms:+15704700029">Text us the part</a> and we\'ll find it.</div>';
+  }
+
+  catBox.addEventListener("click", e => { const b = e.target.closest(".cat-btn"); if (!b) return; state.cat = b.dataset.cat; render(); });
+  document.getElementById("pq").addEventListener("input", e => { state.q = e.target.value; render(); });
+  const ft = document.getElementById("filter-toggle");
+  ft.addEventListener("click", () => { const f = document.getElementById("filters"); f.classList.toggle("open"); ft.setAttribute("aria-expanded", String(f.classList.contains("open"))); });
+  render();
+})();
+</script>
+</body>
+</html>
