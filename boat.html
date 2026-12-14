@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body data-page="boat">
 <main>
@@ -20,6 +20,7 @@
         <div>
           <div class="gallery-main"><img id="main-img" src="" alt=""></div>
           <div class="thumbs" id="thumbs"></div>
+          <div class="boat-videos" id="videos" hidden><h2 style="font-size:28px;margin:48px 0 16px">Video walkaround</h2><div class="video-row" id="video-row"></div></div>
 
           <div style="margin-top:48px">
             <p class="eyebrow" id="d-eyebrow"></p>
@@ -62,8 +63,8 @@
     </div>
   </section>
 </main>
-<script src="assets/js/inventory-data.js?v=3"></script>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/inventory-data.js?v=4"></script>
+<script src="assets/js/main.js?v=5"></script>
 <script src="assets/js/hubspot.js?v=6"></script>
 <script>
 (function () {
@@ -89,6 +90,12 @@
   thumbs.innerHTML = b.gallery.map((g, i) => `<button aria-label="Photo ${i + 1}"><img src="assets/img/${g}" alt="" loading="lazy"></button>`).join("");
   thumbs.querySelectorAll("button").forEach((t, i) => t.addEventListener("click", () => setImg(b.gallery[i], i)));
   setImg(b.gallery[0], 0);
+
+  if (b.videos && b.videos.length) {
+    document.getElementById("video-row").innerHTML = b.videos.map(v =>
+      `<video controls playsinline preload="none" poster="assets/video/${v}.jpg"><source src="assets/video/${v}.mp4" type="video/mp4"></video>`).join("");
+    document.getElementById("videos").hidden = false;
+  }
 
   const rows = [
     ["Year", b.year], ["Make", b.make], ["Model", b.model], ["Type", b.type],

@@ -595,3 +595,8 @@ body.menu-open .menu-primary li:nth-child(7) a { transition-delay: .24s; }
 .sources h3 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin: 0 0 10px; }
 .sources ul { margin: 0 0 12px; padding-left: 18px; }
 .sources p { margin: 0; color: var(--muted); }
+
+/* ---------- Listing videos ---------- */
+.boat-card .badge.video { left: auto; right: 14px; background: rgba(255,255,255,.92); color: var(--navy); }
+.video-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.video-row video { width: 100%; aspect-ratio: 9/16; object-fit: cover; background: var(--navy); border-radius: var(--radius); }

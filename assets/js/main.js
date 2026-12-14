@@ -233,7 +233,8 @@
 
   /* ---------- Boat card renderer (used on home + inventory) ---------- */
   window.renderBoatCard = function (b) {
-    const badge = b.clearance ? '<span class="badge alt">Clearance</span>' : `<span class="badge${b.condition === "Pre-Owned" ? " alt" : ""}">${b.condition}</span>`;
+    const badge = (b.clearance ? '<span class="badge alt">Clearance</span>' : `<span class="badge${b.condition === "Pre-Owned" ? " alt" : ""}">${b.condition}</span>`)
+      + (b.videos && b.videos.length ? '<span class="badge video">&#9654; Video</span>' : "");
     return `
       <a class="boat-card" href="boat.html?id=${b.id}">
         <div class="img"><img src="assets/img/${b.img}" alt="${b.year} ${b.make} ${b.model}" loading="lazy">${badge}</div>
