@@ -6,7 +6,8 @@ window.CAPRI_INVENTORY = [
     year: 2025, make: "Chaparral", model: "267 SSX Hard Top", type: "Bowrider",
     condition: "New", length: 26.6, lengthLabel: "26' 7\"", engine: "MerCruiser 8.2 DTS Bravo 3",
     color: "", featured: true,
-    img: "chaparral-280.jpg", gallery: ["chaparral-280.jpg", "chaparral-cruise.jpg", "showroom.jpg", "lake-wallenpaupack.jpg"],
+    img: "listings/2025-chaparral-267-ssx-interior-1.jpg", gallery: ["listings/2025-chaparral-267-ssx-interior-1.jpg", "listings/2025-chaparral-267-ssx-interior-2.jpg", "listings/2025-chaparral-267-ssx-interior-3.jpg", "listings/2025-chaparral-267-ssx-interior-4.jpg"],
+    videos: ["2025-chaparral-267-ssx-interior"],
     blurb: "The flagship of the lot. A hardtop sport boat with real cruising comfort, big-block power and room for the whole dock party."
   },
   {
@@ -14,8 +15,8 @@ window.CAPRI_INVENTORY = [
     year: 2024, make: "Chaparral", model: "23 Surf", type: "Surf",
     condition: "New", length: 23, lengthLabel: "23'", engine: "MerCruiser 6.2 300 Bravo 4 Surf Drive",
     color: "Steel Blue", featured: true,
-    img: "listings/2024-chaparral-23-surf-1.jpg", gallery: ["listings/2024-chaparral-23-surf-1.jpg", "listings/2024-chaparral-23-surf-2.jpg", "listings/2024-chaparral-23-surf-3.jpg", "listings/2024-chaparral-23-surf-4.jpg"],
-    videos: ["2024-chaparral-23-surf"],
+    img: "listings/2024-chaparral-23-surf-1.jpg", gallery: ["listings/2024-chaparral-23-surf-1.jpg", "listings/2024-chaparral-23-surf-2.jpg", "listings/2024-chaparral-23-surf-3.jpg", "listings/2024-chaparral-23-surf-4.jpg", "listings/2024-chaparral-23-surf-walkaround-1.jpg", "listings/2024-chaparral-23-surf-walkaround-2.jpg", "listings/2024-chaparral-23-surf-walkaround-3.jpg", "listings/2024-chaparral-23-surf-walkaround-4.jpg", "listings/2024-chaparral-23-surf-interior-1.jpg", "listings/2024-chaparral-23-surf-interior-2.jpg", "listings/2024-chaparral-23-surf-interior-3.jpg", "listings/2024-chaparral-23-surf-interior-4.jpg"],
+    videos: ["2024-chaparral-23-surf", "2024-chaparral-23-surf-walkaround", "2024-chaparral-23-surf-interior"],
     blurb: "Forward-facing drive, a wave you can tune from the helm, and a bowrider layout for everyone who isn't riding."
   },
   {
@@ -39,7 +40,8 @@ window.CAPRI_INVENTORY = [
     year: 2025, make: "Chaparral", model: "21 SSi Outboard", type: "Bowrider",
     condition: "New", length: 21, lengthLabel: "21'", engine: "Mercury 200 Outboard",
     color: "", featured: false,
-    img: "showroom.jpg", gallery: ["showroom.jpg", "hero-lake-run.jpg", "chaparral-cruise.jpg", "lake-sunset.jpg"],
+    img: "listings/2025-chaparral-21-ssi-ob-200-1.jpg", gallery: ["listings/2025-chaparral-21-ssi-ob-200-1.jpg", "listings/2025-chaparral-21-ssi-ob-200-2.jpg", "listings/2025-chaparral-21-ssi-ob-200-3.jpg", "listings/2025-chaparral-21-ssi-ob-200-4.jpg", "listings/2025-chaparral-21-ssi-ob-200-showroom-1.jpg", "listings/2025-chaparral-21-ssi-ob-200-showroom-2.jpg", "listings/2025-chaparral-21-ssi-ob-200-showroom-3.jpg", "listings/2025-chaparral-21-ssi-ob-200-showroom-4.jpg"],
+    videos: ["2025-chaparral-21-ssi-ob-200", "2025-chaparral-21-ssi-ob-200-showroom"],
     blurb: "The same versatile SSi with a step up in power for pulling tubes and skiers."
   },
   {
@@ -156,8 +158,8 @@ window.CAPRI_INVENTORY = [
     year: 2019, make: "Avalon", model: "Excalibur", type: "Pontoon",
     condition: "Pre-Owned", length: null, lengthLabel: "Call", engine: "Ask for details",
     color: "", featured: false,
-    img: "listings/2019-avalon-excalibur-1.jpg", gallery: ["listings/2019-avalon-excalibur-1.jpg", "listings/2019-avalon-excalibur-2.jpg", "listings/2019-avalon-excalibur-3.jpg", "listings/2019-avalon-excalibur-4.jpg"],
-    videos: ["2019-avalon-excalibur"],
+    img: "listings/2019-avalon-excalibur-1.jpg", gallery: ["listings/2019-avalon-excalibur-1.jpg", "listings/2019-avalon-excalibur-2.jpg", "listings/2019-avalon-excalibur-3.jpg", "listings/2019-avalon-excalibur-4.jpg", "listings/2019-avalon-excalibur-interior-1.jpg", "listings/2019-avalon-excalibur-interior-2.jpg", "listings/2019-avalon-excalibur-interior-3.jpg", "listings/2019-avalon-excalibur-interior-4.jpg"],
+    videos: ["2019-avalon-excalibur", "2019-avalon-excalibur-interior"],
     blurb: "Walkaround video below. Call or text for price, specs and availability."
   },
   {
@@ -165,8 +167,8 @@ window.CAPRI_INVENTORY = [
     year: 2012, make: "Avalon", model: "Paradise", type: "Pontoon",
     condition: "Pre-Owned", length: null, lengthLabel: "Call", engine: "Ask for details",
     color: "Red", featured: false,
-    img: "listings/2012-avalon-paradise-1.jpg", gallery: ["listings/2012-avalon-paradise-1.jpg", "listings/2012-avalon-paradise-2.jpg", "listings/2012-avalon-paradise-3.jpg", "listings/2012-avalon-paradise-4.jpg"],
-    videos: ["2012-avalon-paradise"],
+    img: "listings/2012-avalon-paradise-1.jpg", gallery: ["listings/2012-avalon-paradise-1.jpg", "listings/2012-avalon-paradise-2.jpg", "listings/2012-avalon-paradise-3.jpg", "listings/2012-avalon-paradise-4.jpg", "listings/2012-avalon-paradise-interior-1.jpg", "listings/2012-avalon-paradise-interior-2.jpg", "listings/2012-avalon-paradise-interior-3.jpg", "listings/2012-avalon-paradise-interior-4.jpg"],
+    videos: ["2012-avalon-paradise", "2012-avalon-paradise-interior"],
     blurb: "Walkaround video below. Call or text for price, specs and availability."
   },
   {
@@ -177,5 +179,14 @@ window.CAPRI_INVENTORY = [
     img: "listings/2001-chaparral-sunesta-23-1.jpg", gallery: ["listings/2001-chaparral-sunesta-23-1.jpg", "listings/2001-chaparral-sunesta-23-2.jpg", "listings/2001-chaparral-sunesta-23-3.jpg", "listings/2001-chaparral-sunesta-23-4.jpg"],
     videos: ["2001-chaparral-sunesta-23"],
     blurb: "Walkaround video below. Call or text for price, specs and availability."
+  },
+  {
+    id: "tracker-pro-team-175-txw",
+    year: "", make: "Tracker", model: "Pro Team 175 TXW", type: "Fishing",
+    condition: "Pre-Owned", length: null, lengthLabel: "Call", engine: "Mercury outboard (ask for details)",
+    color: "", featured: false,
+    img: "listings/tracker-pro-team-175-txw-1.jpg", gallery: ["listings/tracker-pro-team-175-txw-1.jpg", "listings/tracker-pro-team-175-txw-2.jpg", "listings/tracker-pro-team-175-txw-3.jpg", "listings/tracker-pro-team-175-txw-4.jpg"],
+    videos: ["tracker-pro-team-175-txw"],
+    blurb: "Pre-owned Tracker bass boat. Walkaround video below. Call or text for year, price and details."
   }
 ];
